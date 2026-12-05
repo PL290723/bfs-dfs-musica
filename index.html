@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Recomendador de canciones BFS / DFS</title>
+  <link rel="stylesheet" href="estilos.css?v=5">
+</head>
+<body data-alg="BFS">
+  <main class="layout">
+    <aside class="panel buscar" aria-labelledby="t-buscar">
+      <h2 id="t-buscar" class="paso-titulo">Canciones</h2>
+      <label class="caja-busqueda">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
+        <input id="q" type="search" autocomplete="off" placeholder="Buscar" aria-label="Buscar canción">
+      </label>
+      <div class="chips" id="campos" role="radiogroup" aria-label="Buscar en"></div>
+      <ul class="resultados" id="resultados" role="listbox" aria-label="Canciones"></ul>
+    </aside>
+    <section class="panel escena" aria-labelledby="t-recorrido">
+      <div class="escena-top">
+        <h2 id="t-recorrido" class="paso-titulo">Recorrido</h2>
+        <div class="algos" id="algos" role="radiogroup" aria-label="Algoritmo de búsqueda">
+          <button role="radio" data-alg="BFS" aria-checked="true"><strong>Anchura <span>BFS</span></strong></button>
+          <button role="radio" data-alg="DFS" aria-checked="false"><strong>Profundidad <span>DFS</span></strong></button>
+        </div>
+      </div>
+
+      <div class="origen" id="origen"></div>
+
+      <div class="vista-barra">
+        <div class="pestanas" role="tablist" aria-label="Forma de ver el recorrido">
+          <button role="tab" data-vista="arbol" aria-selected="true">Árbol</button>
+          <button role="tab" data-vista="red" aria-selected="false">Red</button>
+        </div>
+      </div>
+
+      <div class="vista" id="vistaArbol">
+        <div class="arbol" id="arbol" role="tree" aria-label="Árbol de búsqueda"></div>
+      </div>
+
+      <div class="vista lienzo" id="lienzo" hidden>
+        <canvas id="canvas" aria-label="Red de canciones"></canvas>
+        <div class="tooltip" id="tooltip" hidden></div>
+      </div>
+
+      <div class="reproductor">
+        <button id="btnInicio" class="ctl" aria-label="Volver al inicio" title="Volver al inicio">
+          <svg viewBox="0 0 24 24"><path d="M6 5v14M19 5L9 12l10 7z"/></svg></button>
+        <button id="btnAtras" class="ctl" aria-label="Paso anterior" title="Paso anterior">
+          <svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></button>
+        <button id="btnPlay" class="play" aria-label="Reproducir" title="Reproducir o pausar">
+          <svg viewBox="0 0 24 24" class="i-play"><path d="M8 5l11 7-11 7z"/></svg>
+          <svg viewBox="0 0 24 24" class="i-pausa"><path d="M8 5v14M16 5v14"/></svg>
+          <span id="txtPlay">Reproducir</span></button>
+        <button id="btnPaso" class="ctl" aria-label="Paso siguiente" title="Paso siguiente">
+          <svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></button>
+        <button id="btnFin" class="ctl" aria-label="Ir al final" title="Ir al final">
+          <svg viewBox="0 0 24 24"><path d="M18 5v14M5 5l10 7-10 7z"/></svg></button>
+        <input id="barra" type="range" min="1" max="1" value="1" aria-label="Paso del recorrido">
+        <span class="contador" id="contador"></span>
+        <label class="velocidad">Velocidad
+          <select id="velocidad">
+            <option value="3">Lenta</option>
+            <option value="10" selected>Normal</option>
+            <option value="40">Rápida</option>
+          </select>
+        </label>
+      </div>
+    </section>
+    <aside class="panel recs" aria-labelledby="t-recs">
+      <div class="recs-top">
+        <h2 id="t-recs" class="paso-titulo">Recomendadas</h2>
+        <label class="limite">Mostrar
+          <select id="limite">
+            <option>5</option><option selected>8</option><option>10</option><option>15</option>
+          </select>
+        </label>
+      </div>
+      <ol class="lista-recs" id="recs"></ol>
+    </aside>
+  </main>
+  <div class="overlay" id="carga" hidden>
+    <div class="carga-caja" id="zona">
+      <h2>Carga el catálogo de canciones</h2>
+      <p>Arrastra <code>catalogo_canciones.csv</code> aquí o elígelo.</p>
+      <label class="boton-archivo">Elegir archivo CSV<input type="file" id="archivo" accept=".csv,text/csv"></label>
+      <p class="error" id="errorCarga" role="alert"></p>
+    </div>
+  </div>
+
+  <script src="motor.js?v=5"></script>
+  <script src="app.js?v=5"></script>
+</body>
+</html>
